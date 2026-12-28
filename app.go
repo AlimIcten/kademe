@@ -10,16 +10,16 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"engel-asici/internal/autostart"
-	"engel-asici/internal/config"
-	"engel-asici/internal/dns"
-	"engel-asici/internal/dpi"
-	"engel-asici/internal/engine"
-	"engel-asici/internal/model"
-	"engel-asici/internal/platform"
-	"engel-asici/internal/probe"
-	"engel-asici/internal/tray"
-	"engel-asici/internal/warp"
+	"github.com/AlimIcten/kademe/internal/autostart"
+	"github.com/AlimIcten/kademe/internal/config"
+	"github.com/AlimIcten/kademe/internal/dns"
+	"github.com/AlimIcten/kademe/internal/dpi"
+	"github.com/AlimIcten/kademe/internal/engine"
+	"github.com/AlimIcten/kademe/internal/model"
+	"github.com/AlimIcten/kademe/internal/platform"
+	"github.com/AlimIcten/kademe/internal/probe"
+	"github.com/AlimIcten/kademe/internal/tray"
+	"github.com/AlimIcten/kademe/internal/warp"
 )
 
 const statusEventName = "status:changed"
@@ -43,7 +43,7 @@ type App struct {
 func NewApp() *App {
 	cfgDir, err := config.DefaultDir()
 	if err != nil {
-		cfgDir = filepath.Join(os.TempDir(), "engel-asici")
+		cfgDir = filepath.Join(os.TempDir(), "kademe")
 	}
 	store := config.NewStore(cfgDir)
 	settings, warn := store.LoadSettings()
@@ -164,7 +164,7 @@ func (a *App) handleStatusChange(snap model.StatusSnapshot) {
 
 	if a.tray != nil {
 		isConn := snap.State == model.StateConnected
-		tooltip := "Engel Aşıcı · " + snap.Message
+		tooltip := "Kademe · " + snap.Message
 		a.tray.UpdateState(isConn, tooltip)
 	}
 	if ctx != nil {

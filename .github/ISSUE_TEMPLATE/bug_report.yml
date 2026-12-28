@@ -1,0 +1,41 @@
+name: Bug Report / Hata Bildirimi
+description: Report a bug in Kademe (do not report security vulnerabilities here)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / İşletim Sistemi
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux (Arch / CachyOS)
+        - Linux (Debian / Ubuntu)
+        - Linux (Fedora / Other)
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage Affected / Etkilenen Aşama
+      options:
+        - Stage 1 (Encrypted DNS)
+        - Stage 2 (Zapret DPI)
+        - Stage 3 (Cloudflare WARP)
+        - UI / Tray / Autostart
+        - Build / Packaging
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / Ne oldu?
+      description: Describe the issue and steps to reproduce. Do not paste personal IPs, tokens, or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: App Logs / Uygulama Günlüğü
+      render: text

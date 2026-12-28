@@ -264,7 +264,7 @@ func DownloadWindowsBundle(ctx context.Context, destDir string) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "EngelAsici/0.1")
+	req.Header.Set("User-Agent", "Kademe/0.1")
 
 	resp, err := client.Do(req)
 	if err != nil {

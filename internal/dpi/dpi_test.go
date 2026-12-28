@@ -47,7 +47,7 @@ func TestPresetsValidAndUnknownRejected(t *testing.T) {
 
 func TestVerifyFileSHA256(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "sample.bin")
-	data := []byte("engel-asici-sha-test")
+	data := []byte("kademe-sha-test")
 	if err := os.WriteFile(path, data, 0o644); err != nil {
 		t.Fatal(err)
 	}

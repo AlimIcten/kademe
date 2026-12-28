@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"engel-asici/internal/dns"
-	"engel-asici/internal/dpi"
-	"engel-asici/internal/model"
-	"engel-asici/internal/probe"
-	"engel-asici/internal/warp"
+	"github.com/AlimIcten/kademe/internal/dns"
+	"github.com/AlimIcten/kademe/internal/dpi"
+	"github.com/AlimIcten/kademe/internal/model"
+	"github.com/AlimIcten/kademe/internal/probe"
+	"github.com/AlimIcten/kademe/internal/warp"
 )
 
 const maxLogs = 200

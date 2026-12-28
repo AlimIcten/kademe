@@ -31,7 +31,7 @@ func main() {
 	}()
 
 	err := wails.Run(&options.App{
-		Title:     "Engel Aşıcı",
+		Title:     "Kademe",
 		Width:     430,
 		Height:    650,
 		MinWidth:  390,

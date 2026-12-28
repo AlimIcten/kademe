@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"sync"
 
-	"engel-asici/internal/model"
+	"github.com/AlimIcten/kademe/internal/model"
 )
 
 const (
-	appDirName     = "engel-asici"
+	appDirName     = "kademe"
 	configFileName = "config.json"
 	backupFileName = "dns_backup.json"
 )
@@ -34,7 +34,7 @@ type Store struct {
 	baseDir string
 }
 
-// DefaultDir returns the OS-specific configuration directory for Engel Aşıcı.
+// DefaultDir returns the OS-specific configuration directory for Kademe.
 func DefaultDir() (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {

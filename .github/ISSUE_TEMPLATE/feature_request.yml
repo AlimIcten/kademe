@@ -1,0 +1,17 @@
+name: Feature Request / Özellik İsteği
+description: Suggest an improvement or new ISP preset for Kademe
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal / Sorun veya Hedef
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / Önerilen Çözüm
+    validations:
+      required: true

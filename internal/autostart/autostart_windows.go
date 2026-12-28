@@ -10,7 +10,7 @@ import (
 
 const (
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	valueName  = "EngelAsici"
+	valueName  = "Kademe"
 )
 
 // IsEnabled reports whether the Windows Run registry entry exists.
@@ -24,7 +24,7 @@ func IsEnabled() bool {
 	return err == nil
 }
 
-// SetEnabled adds or removes the HKCU Run registry entry for Engel Aşıcı.
+// SetEnabled adds or removes the HKCU Run registry entry for Kademe.
 func SetEnabled(enabled bool) error {
 	k, _, err := registry.CreateKey(registry.CURRENT_USER, runKeyPath, registry.SET_VALUE)
 	if err != nil {

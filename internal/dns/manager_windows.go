@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/sys/windows/registry"
 
-	"engel-asici/internal/config"
-	"engel-asici/internal/doh"
+	"github.com/AlimIcten/kademe/internal/config"
+	"github.com/AlimIcten/kademe/internal/doh"
 )
 
 const win11MinBuild = 22000
