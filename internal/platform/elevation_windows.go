@@ -5,30 +5,13 @@ package platform
 import (
 	"os"
 	"syscall"
-	"unsafe"
 
 	"golang.org/x/sys/windows"
 )
 
 // IsElevated reports whether the current Windows process token has administrator privileges.
 func IsElevated() bool {
-	var token windows.Token
-	err := windows.OpenProcessToken(windows.CurrentProcess(), windows.TOKEN_QUERY, &token)
-	if err != nil {
-		return false
-	}
-	defer func() { _ = token.Close() }()
-
-	var elevated uint32
-	var retLen uint32
-	err = windows.GetTokenInformation(
-		token,
-		windows.TokenElevation,
-		(*byte)(unsafe.Pointer(&elevated)),
-		uint32(unsafe.Sizeof(elevated)),
-		&retLen,
-	)
-	return err == nil && elevated != 0
+	return windows.GetCurrentProcessToken().IsElevated()
 }
 
 // RelaunchElevated restarts the current executable with the UAC "runas" verb.

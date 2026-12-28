@@ -1,3 +1,4 @@
+# Build outputs
 build/bin/
 frontend/node_modules/
 frontend/dist/
@@ -6,6 +7,18 @@ frontend/wailsjs/
 *.zip
 *.msi
 *.tmp
+
+# Secrets & local credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*.keystore
+
+# OS junk
 .DS_Store
 Thumbs.db
-

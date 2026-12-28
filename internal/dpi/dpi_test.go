@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -128,5 +129,17 @@ func TestSafeExtractZipExtractsPrefixCleanly(t *testing.T) {
 	}
 	if fileExists(filepath.Join(dest, "README.md")) {
 		t.Fatal("prefix dışındaki README.md çıkarılmamalıydı")
+	}
+}
+
+func TestSafeExtractZipRejectsTooManyEntries(t *testing.T) {
+	entries := make(map[string]string, maxExtractEntries+5)
+	for i := 0; i <= maxExtractEntries+1; i++ {
+		entries[fmt.Sprintf("zapret-winws/f%04d.txt", i)] = "x"
+	}
+	bigZip := createTestZip(t, entries)
+	dest := filepath.Join(t.TempDir(), "too-many")
+	if err := SafeExtractZip(bigZip, dest, "zapret-winws"); err == nil {
+		t.Fatal("dosya sayısı sınırını aşan arşiv reddedilmeliydi")
 	}
 }

@@ -17,8 +17,10 @@ import (
 
 const (
 	// WindowsBundleURL points to the official bol-van/zapret-win-bundle master archive.
-	WindowsBundleURL = "https://github.com/bol-van/zapret-win-bundle/archive/refs/heads/master.zip"
-	maxExtractBytes  = 128 << 20 // 128 MiB safety cap per extracted file
+	WindowsBundleURL     = "https://github.com/bol-van/zapret-win-bundle/archive/refs/heads/master.zip"
+	maxExtractBytes      = 128 << 20 // 128 MiB safety cap per extracted file
+	maxTotalExtractBytes = 256 << 20 // 256 MiB safety cap across the entire archive
+	maxExtractEntries    = 500       // safety cap on total zip entries inspected
 )
 
 // FindLinuxBinary locates nfqws across custom, bundled, system, and user directories.
@@ -159,7 +161,14 @@ func SafeExtractZip(zipPath, destDir, subPrefix string) error {
 	}
 
 	extracted := 0
+	var entriesSeen int
+	var totalWritten int64
 	for _, f := range zr.File {
+		entriesSeen++
+		if entriesSeen > maxExtractEntries {
+			return fmt.Errorf("arşiv dosya sayısı sınırını (%d) aşıyor", maxExtractEntries)
+		}
+
 		// Reject symlinks unconditionally.
 		if f.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("güvenlik nedeniyle sembolik bağ reddedildi: %s", f.Name)
@@ -232,6 +241,11 @@ func SafeExtractZip(zipPath, destDir, subPrefix string) error {
 		if written > maxExtractBytes {
 			_ = os.Remove(absTarget)
 			return fmt.Errorf("dosya boyut sınırını aşıyor: %s", f.Name)
+		}
+		totalWritten += written
+		if totalWritten > maxTotalExtractBytes {
+			_ = os.Remove(absTarget)
+			return fmt.Errorf("toplam arşiv boyut sınırını (%d MiB) aşıyor", maxTotalExtractBytes>>20)
 		}
 		extracted++
 	}
