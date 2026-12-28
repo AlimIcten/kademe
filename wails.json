@@ -1,0 +1,18 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Engel Aşıcı",
+  "outputfilename": "engel-asici",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Alim"
+  },
+  "info": {
+    "companyName": "Engel Aşıcı",
+    "productName": "Engel Aşıcı",
+    "productVersion": "0.1.0",
+    "comments": "3 aşamalı ağ erişim aracı (Şifreli DNS, Zapret DPI, Cloudflare WARP)"
+  }
+}
