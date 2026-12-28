@@ -17,8 +17,10 @@ import (
 
 const (
 	// WindowsBundleURL points to the official bol-van/zapret-win-bundle master archive.
-	WindowsBundleURL = "https://github.com/bol-van/zapret-win-bundle/archive/refs/heads/master.zip"
-	maxExtractBytes  = 128 << 20 // 128 MiB safety cap per extracted file
+	WindowsBundleURL     = "https://github.com/bol-van/zapret-win-bundle/archive/refs/heads/master.zip"
+	maxExtractBytes      = 128 << 20 // 128 MiB safety cap per extracted file
+	maxTotalExtractBytes = 256 << 20 // 256 MiB safety cap across the entire archive
+	maxExtractEntries    = 500       // safety cap on total zip entries inspected
 )
 
 // FindLinuxBinary locates nfqws across custom, bundled, system, and user directories.
@@ -153,28 +155,34 @@ func SafeExtractZip(zipPath, destDir, subPrefix string) error {
 		return err
 	}
 
+	root, err := os.OpenRoot(cleanDest)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = root.Close() }()
+
 	normPrefix := strings.TrimPrefix(strings.ReplaceAll(subPrefix, "\\", "/"), "/")
 	if normPrefix != "" && !strings.HasSuffix(normPrefix, "/") {
 		normPrefix += "/"
 	}
 
 	extracted := 0
+	var entriesSeen int
+	var totalWritten int64
 	for _, f := range zr.File {
+		entriesSeen++
+		if entriesSeen > maxExtractEntries {
+			return fmt.Errorf("arşiv dosya sayısı sınırını (%d) aşıyor", maxExtractEntries)
+		}
+
 		// Reject symlinks unconditionally.
 		if f.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("güvenlik nedeniyle sembolik bağ reddedildi: %s", f.Name)
 		}
 
 		entryName := strings.ReplaceAll(f.Name, "\\", "/")
-		if strings.HasPrefix(entryName, "/") || strings.Contains(entryName, "\x00") {
-			return fmt.Errorf("geçersiz arşiv yolu: %s", f.Name)
-		}
-
-		// Detect raw path traversal segments before any prefix stripping.
-		for _, seg := range strings.Split(entryName, "/") {
-			if seg == ".." {
-				return fmt.Errorf("güvenlik nedeniyle yol dışına çıkış reddedildi: %s", f.Name)
-			}
+		if strings.HasPrefix(entryName, "/") || strings.Contains(entryName, "\x00") || strings.Contains(entryName, "..") {
+			return fmt.Errorf("güvenlik nedeniyle geçersiz arşiv yolu reddedildi: %s", f.Name)
 		}
 
 		rel := entryName
@@ -189,31 +197,32 @@ func SafeExtractZip(zipPath, destDir, subPrefix string) error {
 			}
 		}
 
-		targetPath := filepath.Join(cleanDest, filepath.FromSlash(rel))
-		absTarget, err := filepath.Abs(filepath.Clean(targetPath))
-		if err != nil {
-			return err
+		relPath := filepath.Clean(filepath.FromSlash(rel))
+		if relPath == "." {
+			continue
 		}
-		if absTarget != cleanDest && !strings.HasPrefix(absTarget, cleanDest+string(os.PathSeparator)) {
+		if !filepath.IsLocal(relPath) {
 			return fmt.Errorf("güvenlik nedeniyle hedef dizin dışı yol reddedildi: %s", f.Name)
 		}
 
 		if f.FileInfo().IsDir() {
-			if err := os.MkdirAll(absTarget, 0o755); err != nil {
+			if err := root.MkdirAll(relPath, 0o755); err != nil {
 				return err
 			}
 			continue
 		}
 
-		if err := os.MkdirAll(filepath.Dir(absTarget), 0o755); err != nil {
-			return err
+		if parentDir := filepath.Dir(relPath); parentDir != "." {
+			if err := root.MkdirAll(parentDir, 0o755); err != nil {
+				return err
+			}
 		}
 
 		rc, err := f.Open()
 		if err != nil {
 			return err
 		}
-		out, err := os.OpenFile(absTarget, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+		out, err := root.OpenFile(relPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
 		if err != nil {
 			_ = rc.Close()
 			return err
@@ -222,16 +231,21 @@ func SafeExtractZip(zipPath, destDir, subPrefix string) error {
 		_ = rc.Close()
 		closeErr := out.Close()
 		if copyErr != nil {
-			_ = os.Remove(absTarget)
+			_ = root.Remove(relPath)
 			return copyErr
 		}
 		if closeErr != nil {
-			_ = os.Remove(absTarget)
+			_ = root.Remove(relPath)
 			return closeErr
 		}
 		if written > maxExtractBytes {
-			_ = os.Remove(absTarget)
+			_ = root.Remove(relPath)
 			return fmt.Errorf("dosya boyut sınırını aşıyor: %s", f.Name)
+		}
+		totalWritten += written
+		if totalWritten > maxTotalExtractBytes {
+			_ = root.Remove(relPath)
+			return fmt.Errorf("toplam arşiv boyut sınırını (%d MiB) aşıyor", maxTotalExtractBytes>>20)
 		}
 		extracted++
 	}
