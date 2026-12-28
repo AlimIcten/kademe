@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-const desktopFileName = "engel-asici.desktop"
+const desktopFileName = "kademe.desktop"
 
 func desktopPath() (string, error) {
 	cfgDir, err := os.UserConfigDir()
@@ -29,7 +29,7 @@ func IsEnabled() bool {
 	return err == nil
 }
 
-// SetEnabled creates or removes ~/.config/autostart/engel-asici.desktop.
+// SetEnabled creates or removes ~/.config/autostart/kademe.desktop.
 func SetEnabled(enabled bool) error {
 	p, err := desktopPath()
 	if err != nil {
@@ -49,7 +49,7 @@ func SetEnabled(enabled bool) error {
 	escaped := strings.ReplaceAll(exe, `"`, `\"`)
 	content := fmt.Sprintf(`[Desktop Entry]
 Type=Application
-Name=Engel Aşıcı
+Name=Kademe
 Comment=3 aşamalı ağ erişim aracı
 Exec="%s"
 Terminal=false

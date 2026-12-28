@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"engel-asici/internal/config"
-	"engel-asici/internal/model"
-	"engel-asici/internal/warp"
+	"github.com/AlimIcten/kademe/internal/config"
+	"github.com/AlimIcten/kademe/internal/model"
+	"github.com/AlimIcten/kademe/internal/warp"
 )
 
 type mockDNS struct {

@@ -1,4 +1,4 @@
-module engel-asici
+module github.com/AlimIcten/kademe
 
 go 1.26.0
 

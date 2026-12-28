@@ -9,7 +9,7 @@ TMP_EXTRACT="$(mktemp -d)"
 
 trap 'rm -f "$TMP_ZIP"; rm -rf "$TMP_EXTRACT"' EXIT
 
-if [ ! -f "$ROOT_DIR/build/bin/engel-asici.exe" ]; then
+if [ ! -f "$ROOT_DIR/build/bin/kademe.exe" ]; then
   echo "Önce build-windows.sh çalıştırın." >&2
   exit 1
 fi
@@ -26,7 +26,7 @@ fi
 
 rm -rf "$OUT_DIR"
 mkdir -p "$ZAPRET_DIR"
-cp "$ROOT_DIR/build/bin/engel-asici.exe" "$OUT_DIR/"
+cp "$ROOT_DIR/build/bin/kademe.exe" "$OUT_DIR/"
 cp -a "$BUNDLE_SRC"/. "$ZAPRET_DIR/"
 
 echo "Hazır Windows paketi oluşturuldu: $OUT_DIR"

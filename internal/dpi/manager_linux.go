@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	nftTableName = "engel_asici_dpi"
-	pidFilePath  = "/run/engel-asici-nfqws.pid"
+	nftTableName = "kademe_dpi"
+	pidFilePath  = "/run/kademe-nfqws.pid"
 )
 
 type linuxManager struct {
@@ -107,7 +107,7 @@ func (m *linuxManager) Start(ctx context.Context, presetID string) error {
 	rules := RenderNftRuleset()
 
 	// Write rules to a temp file so we never interpolate untrusted text into shell commands.
-	tmpFile, err := os.CreateTemp("", "engel-asici-nft-*.conf")
+	tmpFile, err := os.CreateTemp("", "kademe-nft-*.conf")
 	if err != nil {
 		return err
 	}

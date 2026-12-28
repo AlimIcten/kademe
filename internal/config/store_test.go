@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"engel-asici/internal/model"
+	"github.com/AlimIcten/kademe/internal/model"
 )
 
 func TestStoreDefaultsOnMissingFile(t *testing.T) {

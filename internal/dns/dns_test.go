@@ -43,7 +43,7 @@ func TestLinuxDropInConfigHelper(t *testing.T) {
 		t.Fatalf("drop-in içeriği eksik: %s", content)
 	}
 
-	tmp := filepath.Join(t.TempDir(), "99-engel-asici.conf")
+	tmp := filepath.Join(t.TempDir(), "99-kademe.conf")
 	if IsDropInPresent(tmp) {
 		t.Fatal("olmayan dosya present dönmemeli")
 	}

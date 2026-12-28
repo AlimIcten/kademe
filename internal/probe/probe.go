@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"engel-asici/internal/model"
+	"github.com/AlimIcten/kademe/internal/model"
 )
 
 const defaultTimeout = 4 * time.Second

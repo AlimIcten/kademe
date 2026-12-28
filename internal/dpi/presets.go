@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"engel-asici/internal/model"
+	"github.com/AlimIcten/kademe/internal/model"
 )
 
 const (

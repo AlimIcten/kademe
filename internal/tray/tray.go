@@ -78,8 +78,8 @@ func (c *Controller) onReady() {
 	if len(iconBytes) > 0 {
 		systray.SetIcon(iconBytes)
 	}
-	systray.SetTitle("Engel Aşıcı")
-	systray.SetTooltip("Engel Aşıcı · Hazır")
+	systray.SetTitle("Kademe")
+	systray.SetTooltip("Kademe · Hazır")
 
 	mShow := systray.AddMenuItem("Pencereyi Göster", "Ana pencereyi aç")
 	mToggle := systray.AddMenuItem("Bağlan", "Bağlantıyı başlat veya durdur")

@@ -124,7 +124,7 @@ function render(): void {
           <div class="brand-mark" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
-          <h1>Engel Aşıcı</h1>
+          <h1>Kademe</h1>
         </div>
         <div class="topbar-right">
           <span class="os-badge">${escapeHtml(formatOS(status.os))}</span>

@@ -11,13 +11,13 @@ import (
 	"strings"
 	"sync"
 
-	"engel-asici/internal/config"
-	"engel-asici/internal/doh"
+	"github.com/AlimIcten/kademe/internal/config"
+	"github.com/AlimIcten/kademe/internal/doh"
 )
 
 const (
 	systemdDropInDir  = "/etc/systemd/resolved.conf.d"
-	systemdDropInPath = "/etc/systemd/resolved.conf.d/99-engel-asici.conf"
+	systemdDropInPath = "/etc/systemd/resolved.conf.d/99-kademe.conf"
 	resolvConfPath    = "/etc/resolv.conf"
 )
 
@@ -41,7 +41,7 @@ func NewManager(store *config.Store) Manager {
 // Existing /etc/systemd/resolved.conf is never modified.
 func RenderDropInConfig() string {
 	return strings.TrimSpace(`
-# Engel Aşıcı tarafından oluşturuldu - Cloudflare DNS-over-TLS
+# Kademe tarafından oluşturuldu - Cloudflare DNS-over-TLS
 [Resolve]
 DNS=1.1.1.1#cloudflare-dns.com 1.0.0.1#cloudflare-dns.com 2606:4700:4700::1111#cloudflare-dns.com 2606:4700:4700::1001#cloudflare-dns.com
 DNSOverTLS=yes
